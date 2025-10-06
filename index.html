@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabla desde archivo JSON</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h2>Selecciona tu archivo JSON</h2>
+  <input type="file" id="jsonFile" accept=".json">
+  <div id="tableContainer"></div>
+
+  <script>
+    document.getElementById('jsonFile').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data)) throw new Error("El JSON debe ser un arreglo de objetos");
+
+          const allKeys = [...new Set(data.flatMap(obj => Object.keys(obj)))];
+
+          let html = "<table><thead><tr>";
+          allKeys.forEach(key => html += `<th>${key}</th>`);
+          html += "</tr></thead><tbody>";
+
+          data.forEach(obj => {
+            html += "<tr>";
+            allKeys.forEach(key => {
+              html += `<td>${obj[key] !== undefined ? obj[key] : ""}</td>`;
+            });
+            html += "</tr>";
+          });
+
+          html += "</tbody></table>";
+          document.getElementById('tableContainer').innerHTML = html;
+
+        } catch (err) {
+          document.getElementById('tableContainer').innerHTML = `<p style="color:red;">Error: ${err.message}</p>`;
+        }
+      };
+      reader.readAsText(file);
+    });
+  </script>
+</body>
+</html>

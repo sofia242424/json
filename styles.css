@@ -1,0 +1,47 @@
+
+    body {
+      font-family: 'Comic Neue', 'Segoe UI', sans-serif;
+      background: #fffafc;
+      color: #444;
+      padding: 2em;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff69b4;
+      font-size: 1.8em;
+      margin-bottom: 1em;
+    }
+
+    input[type="file"] {
+      display: block;
+      margin: 1em auto;
+      padding: 0.6em;
+      border: 2px dashed #ffb6c1;
+      border-radius: 10px;
+      background-color: #fff0f5;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    input[type="file"]:hover {
+      background-color: #ffe4e1;
+    }
+
+    #output {
+      background: #fff;
+      border: 1px solid #ffc0cb;
+      border-radius: 10px;
+      padding: 1em;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      margin-top: 1em;
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 0.95em;
+      line-height: 1.4;
+    }
+
+    
